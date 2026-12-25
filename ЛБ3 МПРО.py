@@ -26,9 +26,9 @@ def auth_check():
     return False
 
 @app.route('/items', methods=['GET', 'POST'])
-def items():
+def products():
     if not auth_check():
-        return jsonify({"message": "Authentication required"}), 401
+        return jsonify({"message": "Ви не авторизовані"}), 401
     if request.method == 'GET':
         return jsonify(items)
     if request.method == 'POST':
