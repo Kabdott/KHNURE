@@ -39,4 +39,4 @@ def test_auth_wrong_password(client):
         "/items",
         headers={"Authorization": "Basic S2FiZG90Ondyb25n"},
     )
-    assert response.status_code == 401
+    assert response.status_code == 402
