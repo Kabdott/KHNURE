@@ -27,22 +27,22 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
-          cache-dependency-path: "LB CI/requirements*.txt"
+          cache-dependency-path: "LB_CI/requirements*.txt"
 
       - name: Install dependencies
-        working-directory: "LB CI"
+        working-directory: "LB_CI"
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
 
       - name: Run unit tests
-        working-directory: "LB CI"
+        working-directory: "LB_CI"
         run: |
           mkdir -p reports
           pytest --cov --cov-report=term-missing --cov-report=xml --junitxml=reports/junit.xml
 
       - name: Check coverage
-        working-directory: "LB CI"
+        working-directory: "LB_CI"
         run: |
           TOTAL=$(coverage report --format=total)
           echo "Coverage: ${TOTAL}% (minimum ${COVERAGE_MIN}%)"
@@ -63,8 +63,8 @@ jobs:
         with:
           name: test-reports
           path: |
-            LB CI/coverage.xml
-            LB CI/reports/junit.xml
+            LB_CI/coverage.xml
+            LB_CI/reports/junit.xml
 
   docker:
     name: Build & push image
@@ -104,7 +104,7 @@ jobs:
       - name: Build and push image
         uses: docker/build-push-action@v6
         with:
-          context: "./LB CI"
+          context: "./LB_CI"
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
